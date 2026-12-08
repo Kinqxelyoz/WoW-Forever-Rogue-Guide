@@ -1,0 +1,8 @@
+{
+  "name": "Kinqxelyoz, the High Order Skyborne Rogue Codex",
+  "description": "Completionist chronicle, client 1.60.1 tactical setup codex, and Year 25 ADP lore archive for World of Warcraft: Forever.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
