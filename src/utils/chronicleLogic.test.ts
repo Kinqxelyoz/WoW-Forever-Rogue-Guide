@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   buildAdaptedWpvpCallout,
   buildProgressionGraph,
+  buildTomTomCommand,
   calculateSpellQueueWindow,
   computeLiveVaultStatus,
   evaluateEnvironmentReadiness,
@@ -152,4 +153,15 @@ test('Lore timeline caps at Year 25 ADP and omits Skyborne & Rogue connections i
   const lastEra = LORE_TIMELINE_ERAS[LORE_TIMELINE_ERAS.length - 1];
   assert.equal(lastEra.id, 'year-25-adp');
   assert.ok(lastEra.timeframe.includes('Year 25 ADP'));
+});
+
+test('buildTomTomCommand generates valid /way lines from step coordinates', () => {
+  const step1 = QUEST_BRACKETS[0].steps[0];
+  const cmd = buildTomTomCommand(step1.zoneName, step1.coordinates);
+  assert.ok(cmd);
+  assert.ok(cmd.includes('/way Zephras Isle 42.8 23.4 Ailee Farheart'));
+  assert.ok(cmd.includes('/way Zephras Isle 42.1 23.5 Rorian'));
+  assert.ok(cmd.includes('/way Zephras Isle 43.4 24.0 Dalia'));
+
+  assert.equal(buildTomTomCommand('Westfall', undefined), null);
 });

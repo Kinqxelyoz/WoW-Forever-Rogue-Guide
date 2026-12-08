@@ -8,36 +8,37 @@ export const QUEST_BRACKETS: QuestBracket[] = [
     lockedCodeName: 'Lv. 1–5 Starter Sanctuary',
     unlockedZoneTitle: 'Zephras Isle — Thendal Village to Shen’dar Village',
     loopOverview:
-      'Chronological Lv. 1–5 loop on Zephras Isle: start at Ailee Farheart in Thendal Village, complete your Rogue class quest and Leyline ritual, then push south to Shen’dar Village for The Great Outdoors (Basic Campfire) and Apprentice Cooking (+5% Kill XP).',
+      'Complete Lv. 1–5 loop on Zephras Isle: sweep Thendal Village, Thendal Grove, Standing Stones, and Thendal Cave, then transition south via The Next Step into Shen’dar Village for Hearthstone, Boosted Rest, and Apprentice Cooking (+5% Kill XP).',
     steps: [
       {
         id: 'step-1-coming-of-age',
         bracketId: '1-5',
-        title: '1. Thendal Arrival: Coming of Age, Harmony in Balance & Elemental Unrest',
+        title: '1. Thendal Village Ring: Coming of Age, Harmony in Balance, Encroachment & Windstones',
         questLevel: 1,
         minCharacterLevel: 1,
         loopOrder: 1,
         zoneName: 'Zephras Isle (Thendal Village & Grove)',
-        zoneLoopTag: 'Step 1 · Lv. 1–2 Village Ring',
+        zoneLoopTag: 'Step 1 · Lv. 1–2 Opening Hub',
         category: 'story-loop',
         isMissable: true,
         missableWarning:
-          'Keep the Ancient Heirloom ring rewarded by Coming of Age (needed later for Dawn Waker / hidden isle clues; if lost, recover it upstairs at 41.7, 23.4).',
-        coordinates: 'Ailee Farheart (42.8, 23.4) · Rorian (42.1, 23.5)',
+          'Keep the Ancient Heirloom ring from Coming of Age permanently (required later for the Dawn Waker secret; if lost, recover it upstairs at 41.7, 23.4).',
+        coordinates:
+          'Ailee Farheart (42.8, 23.4) · Rorian (42.1, 23.5) · Valreaa (42.4, 25.2) · Dalia (43.4, 24.0)',
         objectives: [
-          'Speak with Ailee Farheart (42.8, 23.4) to turn in Coming of Age and claim the Ancient Heirloom ring.',
-          'Take Harmony in Balance from Rorian the Dayseeker (42.1, 23.5), cull Juvenile Vuldren in Thendal Grove, and immediately pick up Elemental Unrest.',
-          'Keep quest sparkles crisp without mouse hover via /console outlineModeShowLootEffectWhenDisabled 1, and vendor grey drops as bags fill.',
+          'Speak with Ailee Farheart (42.8, 23.4) to complete Coming of Age and equip/bank the Ancient Heirloom ring.',
+          'Pick up Harmony in Balance from Rorian the Dayseeker (42.1, 23.5) for 8 Vuldren Juveniles, Aggressive Encroachment from Valreaa Valewind (42.4, 25.2) for Scrawny Ursera Claws, and Harvesting Windstones from Dalia the Collector (43.4, 24.0) for 15 Windstone Clusters.',
+          'In WoW: Forever, Rogues start at Lv. 1 with Stealth, Sinister Strike, Eviscerate, and Pick Lock—open from Stealth with Wind Blessed (+2–3% Haste) and Elemental Insight (+5% vs. Elementals) in one clockwise sweep.',
         ],
         rewardsAndSynergy:
-          'Pushes cleanly to Lv. 2 in one clockwise grove loop while securing Ancient Heirloom.',
+          'Stacks all four opening Lv. 1–2 grove objectives into one lap while securing Ancient Heirloom.',
         wpvpProtocol: {
           threatLevel: 'safe-sanctuary',
           openerPriority:
-            'Build clean controller/keyboard muscle memory for Sinister Strike -> Eviscerate and passive Wind Blessed (+2% Haste).',
+            'Drill !Stealth -> Sinister Strike -> Eviscerate rhythm on Vuldren and Ursera.',
           requiredConsumables: ['Starter Rations', 'Early Bandage Slots'],
           escapePlan:
-            'Safe starter sanctuary—practice Walk on Air glides down Thendal ledges without fall damage.',
+            'Safe sanctuary—toggle /console outlineModeShowLootEffectWhenDisabled 1 so Windstone clusters sparkle without mouse hover.',
           spyAlertNote:
             'Confirm Spy Forever (v1.3.8-forever28+) and Enemy Nameplates (V) at 41 yd before leaving the isle.',
         },
@@ -45,30 +46,32 @@ export const QUEST_BRACKETS: QuestBracket[] = [
       {
         id: 'step-2-at-home-in-shadows',
         bracketId: '1-5',
-        title: '2. Skyborne Rogue Trial: At Home in the Shadows',
+        title: '2. Watchtower Rogue & Aerial Loop: At Home in the Shadows, Falling With Style & Cirrusflies',
         questLevel: 2,
         minCharacterLevel: 2,
         loopOrder: 2,
-        zoneName: 'Zephras Isle (Thendal Watchtower)',
-        zoneLoopTag: 'Step 2 · Lv. 2 Class Quest',
+        zoneName: 'Zephras Isle (Thendal Watchtower & Outer Grove)',
+        zoneLoopTag: 'Step 2 · Lv. 2–3 Rogue & Flight Trial',
         category: 'wpvp-readiness',
         isMissable: true,
         missableWarning:
-          'Class-exclusive Rogue initiation—complete at Lv. 2 before leaving Thendal Village.',
-        coordinates: 'Rorian (42.1, 23.5) -> Akeri Duskblade (43.7, 24.3)',
+          'Class-exclusive Rogue initiation—complete At Home in the Shadows and Falling With Style before pushing into Shen’dar.',
+        coordinates:
+          'Akeri Duskblade (43.7, 24.3) · Myriaal (43.7, 24.1) · Halaan (43.8, 24.1) · Elatrell (43.4, 24.8)',
         objectives: [
-          'At Lv. 2, accept At Home in the Shadows from Rorian the Dayseeker (42.1, 23.5).',
-          'Report inside the nearby watchtower to Rogue trainer Akeri Duskblade (43.7, 24.3) and train new Rogue skills.',
-          'Set up L4 (D-Pad Left) and R4 (D-Pad Right / A) with target/focus bindings and zero [@mouseover] macros.',
+          'Accept At Home in the Shadows from Rorian (42.1, 23.5), read the Simple Note in your bags, and report inside the watchtower to Lv. 5 Rogue Trainer Akeri Duskblade (43.7, 24.3).',
+          'Step outside to grab Falling With Style from Myriaal Mistwake (43.7, 24.1 — jump off the watchtower and trigger Walk on Air 10s glide) plus The Anchors of Zephras from Halaan Hawk-Eye (43.8, 24.1).',
+          'Pick up Elemental Unrest from Rorian (breadcrumb to Yala) and Infestation Investigation from Elatrell Featherlight (43.4, 24.8) to slay 8 Pesky Cirrusflies while finishing Dalia’s 15 Windstone Clusters.',
         ],
         rewardsAndSynergy:
-          'Unlocks core Stealth/Evasion pacing and your first Skyborne Rogue weapon/armor upgrade.',
+          'Teaches Walk on Air cliff escapes, unlocks Rogue watchtower upgrades, and clears the outer grove ring cleanly.',
         wpvpProtocol: {
           threatLevel: 'safe-sanctuary',
           openerPriority:
-            'Drill !Stealth opener discipline without [@mouseover]; keep NugEnergy visible and FiveSecondRule disabled.',
+            'Bind L4 (D-Pad Left) and R4 (D-Pad Right / A) cleanly with zero [@mouseover] macros; keep NugEnergy ON and FiveSecondRule OFF.',
           requiredConsumables: ['Linen Bandage x5'],
-          escapePlan: 'Line-of-sight around the watchtower steps + Walk on Air.',
+          escapePlan:
+            'Practice jumping off watchtower/grove ledges with Walk on Air -> !Stealth mid-air.',
           spyAlertNote:
             'Keep Narcissus_GamePad disabled so GameSir Nova 2 Lite inputs never drift.',
         },
@@ -76,61 +79,63 @@ export const QUEST_BRACKETS: QuestBracket[] = [
       {
         id: 'step-2b-reading-the-leylines',
         bracketId: '1-5',
-        title: '3. Grove Finale: Agitators, Reading the Leylines & Return to Rorian',
+        title: '3. Grove & Cave Finale: Agitators, Reading the Leylines, Cirrusfly Queen & Foul Matriarch',
         questLevel: 4,
         minCharacterLevel: 3,
         loopOrder: 3,
-        zoneName: 'Zephras Isle (Thendal Grove Standing Stones)',
-        zoneLoopTag: 'Step 3 · Lv. 3–4 Grove Cleanup',
+        zoneName: 'Zephras Isle (Thendal Grove, Standing Stones & Thendal Cave)',
+        zoneLoopTag: 'Step 3 · Lv. 3–5 Grove & Cave Cleanup',
         category: 'story-loop',
         isMissable: true,
         missableWarning:
-          'Reading the Leylines is High Order Alliance-only—clear all remaining Thendal Grove quests before heading south to Shen’dar Village.',
-        coordinates: 'Falorne Fallwind (43.3, 24.9) · Yala Windwatcher',
+          'Reading the Leylines is High Order Alliance-only, and Foul Matriarch / The Cirrusfly Queen drop key early chest/gear upgrades—clear all before taking The Next Step south.',
+        coordinates:
+          'Yala (47.3, 22.0) · Falorne (43.3, 24.9) · Leyline (46.3, 17.9) · Aetheen (42.7, 23.6)',
         objectives: [
-          'Clear Agitators (Al’Aketh converts around Yala Windwatcher) and chain directly into Return to Rorian.',
-          'Speak with Falorne Fallwind (43.3, 24.9) for Reading the Leylines, move northeast to the standing stones, and cast your racial Read Leyline.',
-          'Practice Read Leyline BEFORE pressing !Stealth between pulls—channeling Read Leyline while stealthed breaks Stealth.',
+          'At Lv. 4, train Backstab (Rank 1) & Pick Pocket from Akeri Duskblade (43.7, 24.3); turn in Elemental Unrest to Yala Windwatcher (47.3, 22.0), clear Agitators (Roiling Winds & Pick Pocket Al’Aketh Converts via KaydeesPockets), and complete Return to Rorian (42.1, 23.5).',
+          'Accept Reading the Leylines from Falorne Fallwind (43.3, 24.9) and channel Read Ley Line at the northeast Standing Stones (46.3, 17.9) for the 1-hour Attuned regen buff (always cast BEFORE !Stealth since channeling breaks Stealth).',
+          'Defeat The Cirrusfly Queen (Elatrell 43.4, 24.8 -> Exterminator’s Vest) and Foul Matriarch (Aetheen of the Gales 42.7, 23.6 -> 8 Ursera Scavengers + Urs’anah inside Thendal Cave; watch RareScanner for Snapbeak the Quick at 36.0, 58.0), then accept The Next Step (42.8, 23.7).',
         ],
         rewardsAndSynergy:
-          'Turns downtime between combat pulls into near-instant HP recovery via attuned Read Leyline.',
+          'Unlocks Lv. 4 Backstab/Pick Pocket, 1-hour Attuned Leyline recovery, Exterminator’s Vest, and the southbound bridge to Shen’dar Village.',
         wpvpProtocol: {
           threatLevel: 'safe-sanctuary',
           openerPriority:
-            'Always open from !Stealth after channeling Read Leyline outside Stealth.',
+            'Always channel Read Ley Line outside combat, then press !Stealth -> Backstab opener behind Roiling Winds and Al’Aketh Converts.',
           requiredConsumables: ['Linen Bandage x5'],
-          escapePlan: 'Kite toward Thendal guards or glide off grove ledges with Walk on Air.',
+          escapePlan: 'Kite out of Thendal Cave toward Thendal guards or Walk on Air off grove ridges.',
           spyAlertNote:
-            'Check OneForAll (Priority #2) and Questie (Priority #1) markers so no grove side quest is left behind.',
+            'Ensure Questie (#1), OneForAll (#2), and RareScanner (#3) track Snapbeak the Quick (Thendal Watcher’s Boots).',
         },
       },
       {
         id: 'step-3-cooking-5xp-camp',
         bracketId: '1-5',
-        title: '4. Shen’dar Village: The Great Outdoors (Campfire) & Cooking +5% XP',
+        title: '4. Shen’dar Village Hub: Welcome, The Great Outdoors & Apprentice Cooking (+5% XP)',
         questLevel: 5,
         minCharacterLevel: 4,
         loopOrder: 4,
         zoneName: 'Zephras Isle (Shen’dar Village)',
-        zoneLoopTag: 'Step 4 · Lv. 4–5 Camp & Cooking Hub',
+        zoneLoopTag: 'Step 4 · Lv. 4–5 Camp, Hearth & Cooking Hub',
         category: 'cooking-xp',
         isMissable: false,
-        breadcrumbTarget: 'Shen’dar Village (41.7, 44.8) -> Camping 101 Trainers',
-        coordinates: 'Raan Wildwind (41.7, 44.8) · Zerril Softbreeze (43.8, 43.8)',
+        breadcrumbTarget: 'Shen’dar Village (45.7, 45.5) -> Camping 101 Trainers',
+        coordinates:
+          'Constable Aonda (45.7, 45.5) · Raan (41.7, 44.8) · Zerril (43.9, 43.8) · Coriella (43.0, 43.0)',
         objectives: [
-          'Travel south to Shen’dar Village (Lv. 4+ hub with mailbox, class trainers, and profession trainers).',
-          'Pick up The Great Outdoors from Raan Wildwind (41.7, 44.8) and /sit next to his Basic Campfire until Boosted Rest triggers (type /sit twice if it does not register immediately).',
-          'Train Apprentice Cooking from Zerril Softbreeze (43.8, 43.8) and cook early rations so Well Fed (+5% Kill XP for 15 min) stays active from Lv. 5 onward.',
+          'Turn in The Next Step to Constable Aonda (45.7, 45.5) for Welcome to Shen’dar Village, speak with Elder Rathiril Sunlance (45.0, 46.4), and bind your Hearthstone at Innkeeper Coriella Calmbreeze (43.0, 43.0).',
+          'Pick up The Great Outdoors from Raan Wildwind (41.7, 44.8) and /sit beside his Basic Campfire for 60s until Boosted Rest (double XP shadow bar) triggers—type /sit twice if crowded server latency delays registration.',
+          'Follow into Camping 101: Cooking -> Zerril Softbreeze (43.9, 43.8) to maintain Well Fed (+5% Kill XP for 15 min) permanently, and note First Aid (Naleeia 43.0, 46.2), Skinning (Mendalass 43.2, 43.4), and Fishing/Supplies (Fenn Fairweather 45.0, 48.4) for Lv. 6 Camping 101.',
         ],
         rewardsAndSynergy:
-          'Unlocks Basic Campfire resting + continuous +5% bonus kill XP and sets up Camping 101 (First Aid & Skinning at Lv. 6).',
+          'Locks in Shen’dar Hearthstone, Boosted Rest double XP, continuous +5% bonus kill XP, and skill-20 Camping 101 readiness.',
         wpvpProtocol: {
           threatLevel: 'safe-sanctuary',
           openerPriority:
-            'Maintain Well Fed (+5% XP) + Read Leyline -> !Stealth rhythm before venturing into southern wilds.',
+            'Keep Well Fed (+5% XP) + Read Ley Line -> !Stealth muscle memory active before pushing into Shen’dar Highlands.',
           requiredConsumables: ['Well Fed (+5% XP) Food x10', 'Basic Campfire Kit (Cooking 1)'],
           escapePlan:
-            'Never sit AFK beside an open campfire once entering contested zones—re-stealth as soon as camp buffs apply.',
+            'Never idle AFK beside an open campfire once entering contested zones—re-stealth as soon as camp buffs apply.',
           spyAlertNote:
             'Uncheck "Disable Spy when not flagged for PvP" in /spy before departing Zephras Isle.',
         },
@@ -159,10 +164,10 @@ export const QUEST_BRACKETS: QuestBracket[] = [
         isMissable: true,
         missableWarning:
           'Unlock First Aid Kit (Camping 101 at skill 20) early to gain the scaling Stamina camp aura and start the 6-potion curative track.',
-        coordinates: 'Naleeia Tattermend (43.1, 46.3) / Melasa Fairmend (63.1, 72.6)',
+        coordinates: 'Naleeia Tattermend (43.0, 46.2) / Melasa Fairmend (63.1, 72.6)',
         objectives: [
           'Train First Aid in Shen’dar Village (skill 20) and complete Camping 101: First Aid Trainer to learn First Aid Kit.',
-          'Craft Minor Healing Potions (Tier 1 of 6 First Aid Healing Potions) and stock Linen Bandages.',
+          'Craft Minor Healing Potions (Tier 1 of 6 First Aid Healing Potions) and stock Linen Bandages; train Lv. 6 Gouge from your Rogue trainer.',
         ],
         rewardsAndSynergy:
           'Provides Scaling Stamina camp buff + combat Healing Potions without needing Alchemy.',
@@ -182,13 +187,14 @@ export const QUEST_BRACKETS: QuestBracket[] = [
         questLevel: 7,
         minCharacterLevel: 6,
         loopOrder: 2,
-        zoneName: 'Zephras Isle (Prideclaw / Nightfang Ridge)',
+        zoneName: 'Zephras Isle (Shen’dar Highlands & Nightfang Ridge)',
         zoneLoopTag: 'Beast Grind & Camp Chair Loop',
         category: 'camping-101',
         isMissable: false,
+        coordinates: 'Mendalass Tattermend (43.2, 43.4)',
         objectives: [
-          'Complete Camping 101: Skinning to unlock the Camp Chair (+2% Critical Strike buff) and Track Beasts utility.',
-          'Skin every Cirrusfly/Prideclaw beast killed during Infestation Investigation.',
+          'Train Skinning from Mendalass Tattermend (43.2, 43.4) to skill 20 and complete Camping 101: Skinning for Camp Chair (+2% Critical Strike buff) and Track Beasts utility.',
+          'Skin Vuldren, Striders, and Prideclaw beasts around Shen’dar Highlands and Nightfang Ridge (plus WANTED: Vulgara the Insatiable Lv. 9 Elite and rare fox Slydris at 49.5, 52.1).',
         ],
         rewardsAndSynergy:
           '+2% Critical Strike camp buff + gold income from Light Leather and Scarce Pristine skins.',
@@ -199,13 +205,13 @@ export const QUEST_BRACKETS: QuestBracket[] = [
           requiredConsumables: ['Camp Chair Ready', 'Well Fed (+5% XP)'],
           escapePlan:
             'Use Track Beasts to avoid unintended beast social-aggro during stealth approaches.',
-          spyAlertNote: 'RareScanner (Priority #3) watches for Zephras rare beasts.',
+          spyAlertNote: 'RareScanner (Priority #3) watches for Slydris (49.5, 52.1) and Zephras rare elites.',
         },
       },
       {
         id: 'step-6-zephras-departure',
         bracketId: '6-10',
-        title: 'Aetheen of the Gales -> What Comes Next (Dalaran Skycutter)',
+        title: 'Valanaar Finale & What Comes Next (Eastern Dalaran Skycutter)',
         questLevel: 10,
         minCharacterLevel: 9,
         loopOrder: 3,
@@ -214,11 +220,12 @@ export const QUEST_BRACKETS: QuestBracket[] = [
         category: 'breadcrumb',
         isMissable: true,
         missableWarning:
-          'Turn in ALL remaining Zephras Isle quests before boarding the eastern Skycutter dock to Dalaran (western dock is Horde Mulgore!).',
+          'Turn in ALL remaining Zephras Isle quests (including Bloody Note / A Last Request with Peacekeeper Vaaniel and Ripped Missive from Commander Haalien) before boarding the EASTERN Skycutter dock (65.9, 83.5; western dock 57.9, 80.9 is Horde Mulgore!).',
         breadcrumbTarget: 'Dalaran -> Skyborne Portal to Stormwind City',
+        coordinates: 'Eastern Skycutter Dock (65.9, 83.5) · Genn Fairweather (54.0, 81.0)',
         objectives: [
-          'Clear every Lv. 8–10 quest around Valanaar and Nightfang Den.',
-          'Board the EASTERN Skycutter dock for Dalaran (Alliance), then take the Skyborne-only portal to Stormwind.',
+          'Clear every Lv. 8–12 quest across Falaath Village, Valanaar, and Shadowgale Forest, including Bloody Note (Peacekeeper Vaaniel) and Ripped Missive (Commander Haalien -> Elegael Thornpaw).',
+          'Board the EASTERN Skycutter dock (65.9, 83.5) for Dalaran (Alliance), then take the Skyborne-only portal straight to Stormwind.',
         ],
         rewardsAndSynergy:
           'Lands in Stormwind cleanly around Lv. 12–13 with full rested/camping setup.',

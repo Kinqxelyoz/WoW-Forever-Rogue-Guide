@@ -5,7 +5,9 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Circle,
+  Copy,
   Download,
+  Lock,
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
@@ -24,6 +26,7 @@ import type {
 } from '../types/chronicle';
 import {
   buildAdaptedWpvpCallout,
+  buildTomTomCommand,
   computeLiveVaultStatus,
   evaluateBracketSetupPreflight,
   evaluateEnvironmentReadiness,
@@ -97,8 +100,62 @@ export function CompletionistGuidePage({
   const [backupText, setBackupText] = useState('');
   const [backupStatus, setBackupStatus] = useState<{ ok: boolean; message: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [copiedWayStepId, setCopiedWayStepId] = useState<string | null>(null);
+  const [manualWayCopy, setManualWayCopy] = useState<{ title: string; text: string } | null>(null);
 
+  const copyTimerRef = useRef<number | null>(null);
   const bracketRefs = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyTomTom = async (stepId: string, title: string, cmd: string) => {
+    let copied = false;
+    const textarea = document.createElement('textarea');
+    textarea.value = cmd;
+    textarea.setAttribute('readonly', 'true');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '0';
+    textarea.style.left = '-9999px';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, cmd.length);
+    try {
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    } finally {
+      document.body.removeChild(textarea);
+    }
+
+    if (!copied && navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(cmd);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+    }
+
+    if (copied) {
+      setManualWayCopy(null);
+      setCopiedWayStepId(stepId);
+      copyTimerRef.current = window.setTimeout(() => setCopiedWayStepId(null), 1800);
+    } else {
+      setCopiedWayStepId(null);
+      setManualWayCopy({ title, text: cmd });
+    }
+  };
 
   useEffect(() => {
     if (!focusedBracketId) return;
@@ -288,40 +345,99 @@ export function CompletionistGuidePage({
         </div>
       </section>
 
-      {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div
-          className="flex flex-wrap items-center gap-1.5"
-          role="tablist"
-          aria-label="Step category filter"
-        >
-          {[
-            { id: 'all' as const, label: 'All Steps' },
-            { id: 'loops' as const, label: 'Story Loops' },
-            { id: 'survival' as const, label: 'Camping, First Aid & Cooking' },
-            { id: 'books-missables' as const, label: 'Books & Missables' },
-            { id: 'wpvp-breadcrumbs' as const, label: 'WPvP & Breadcrumbs' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={stepFilter === tab.id}
-              onClick={() => setStepFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-                stepFilter === tab.id
-                  ? 'bg-[#38BDF8] text-[#040714]'
-                  : 'bg-[#0A1128] text-[#CBD5E1] hover:text-[#F8FAFC] border border-[#38BDF8]/20'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
+      {/* Filter Bar & Bracket Quick-Jump Strip */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="tablist"
+            aria-label="Step category filter"
+          >
+            {[
+              { id: 'all' as const, label: 'All Steps' },
+              { id: 'loops' as const, label: 'Story Loops' },
+              { id: 'survival' as const, label: 'Camping, First Aid & Cooking' },
+              { id: 'books-missables' as const, label: 'Books & Missables' },
+              { id: 'wpvp-breadcrumbs' as const, label: 'WPvP & Breadcrumbs' },
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={stepFilter === tab.id}
+                onClick={() => setStepFilter(tab.id)}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  stepFilter === tab.id
+                    ? 'bg-[#38BDF8] text-[#040714]'
+                    : 'bg-[#0A1128] text-[#CBD5E1] hover:text-[#F8FAFC] border border-[#38BDF8]/20'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <span className="text-xs text-[#CBD5E1]/80">
+            Lv. 6–10 through Lv. 60+ End Game remain sealed until unlocked.
+          </span>
         </div>
 
-        <span className="text-xs text-[#CBD5E1]/80">
-          Lv. 6–10 through Lv. 60+ End Game remain sealed until unlocked.
-        </span>
+        <nav
+          aria-label="Bracket quick jump"
+          className="flex flex-wrap items-center gap-1.5 pt-1"
+        >
+          {QUEST_BRACKETS.map((b) => {
+            const unlocked = !b.spoilerProtected || state.unlockedBracketIds.includes(b.id);
+            const doneCount = b.steps.filter((s) => state.completedStepIds.includes(s.id)).length;
+            const shortLabel = b.id === '1-5' ? 'Lv. 1–5' : b.levelRangeLabel;
+            return (
+              <button
+                key={b.id}
+                type="button"
+                onClick={() =>
+                  bracketRefs.current[b.id]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                }
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#020308] border border-slate-800 hover:border-[#38BDF8]/50 text-[11px] font-mono tabular-nums text-[#CBD5E1] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+              >
+                {!unlocked && <Lock className="w-3 h-3 text-[#8B5CF6]" aria-hidden="true" />}
+                <span>{shortLabel}</span>
+                <span className="text-[#CBD5E1]/60">
+                  {doneCount}/{b.steps.length}
+                </span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {manualWayCopy && (
+          <div
+            role="region"
+            aria-label="Manual TomTom Waypoint Copy"
+            className="rounded-lg bg-[#0A1128] border border-[#38BDF8] p-3.5 space-y-2"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#38BDF8]">
+                Press Ctrl+C (or Cmd+C) to copy TomTom /way pins for {manualWayCopy.title}:
+              </p>
+              <button
+                type="button"
+                onClick={() => setManualWayCopy(null)}
+                className="text-xs text-[#CBD5E1] hover:text-[#F8FAFC]"
+              >
+                Close
+              </button>
+            </div>
+            <textarea
+              readOnly
+              autoFocus
+              rows={Math.min(5, manualWayCopy.text.split('\n').length + 1)}
+              value={manualWayCopy.text}
+              onFocus={(e) => e.currentTarget.select()}
+              onClick={(e) => e.currentTarget.select()}
+              className="w-full rounded bg-[#020308] border border-slate-700/70 p-2 font-mono text-xs text-[#F8FAFC] focus:outline-none focus:border-[#38BDF8]"
+            />
+          </div>
+        )}
       </div>
 
       {/* Brackets */}
@@ -437,16 +553,35 @@ export function CompletionistGuidePage({
                                     ·
                                   </span>
                                   <span className="text-[#CBD5E1]/90">{step.zoneName}</span>
-                                  {step.coordinates && (
-                                    <>
-                                      <span aria-hidden="true" className="text-[#CBD5E1]/50">
-                                        ·
-                                      </span>
-                                      <span className="font-mono tabular-nums text-[#CBD5E1]">
-                                        {step.coordinates}
-                                      </span>
-                                    </>
-                                  )}
+                                  {step.coordinates && (() => {
+                                    const wayCmd = buildTomTomCommand(step.zoneName, step.coordinates);
+                                    return (
+                                      <>
+                                        <span aria-hidden="true" className="text-[#CBD5E1]/50">
+                                          ·
+                                        </span>
+                                        <span className="font-mono tabular-nums text-[#CBD5E1]">
+                                          {step.coordinates}
+                                        </span>
+                                        {wayCmd && (
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              handleCopyTomTom(step.id, step.title, wayCmd)
+                                            }
+                                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#020308] border border-[#38BDF8]/30 hover:border-[#38BDF8] text-[11px] font-mono text-[#38BDF8] whitespace-nowrap"
+                                          >
+                                            <Copy className="w-3 h-3" aria-hidden="true" />
+                                            <span>
+                                              {copiedWayStepId === step.id
+                                                ? 'Copied /way'
+                                                : 'Copy /way'}
+                                            </span>
+                                          </button>
+                                        )}
+                                      </>
+                                    );
+                                  })()}
                                 </div>
 
                                 <h4

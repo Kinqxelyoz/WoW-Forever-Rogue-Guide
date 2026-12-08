@@ -631,7 +631,7 @@ export function evaluateSurvivalAndBuffStack(
               : 'Locked (Lv. 4)',
       detail: cookingActive
         ? 'Well Fed (+5% XP multiplier + combat stats) active.'
-        : 'Complete Camping 101 Cooking in Lv. 1–5 to unlock continuous +5% XP.',
+        : 'Complete The Great Outdoors & Camping 101: Cooking in Shen’dar Village (Lv. 4–5) for continuous +5% XP.',
       isUnlocked: cookingActive,
       isApex: cookingArtisan || cookingApex,
       targetBracketId: cookingActive ? '21-30' : '1-5',
@@ -965,4 +965,34 @@ export function computeLiveVaultStatus(
       state.acquiredVaultIds.includes(item.id) ||
       state.completedStepIds.includes(item.linkedStepId),
   }));
+}
+
+export function buildTomTomCommand(zoneName: string, coordinates?: string): string | null {
+  if (!coordinates) return null;
+
+  const baseZone = zoneName
+    .split('->')[0]
+    .replace(/\([^)]*\)/g, '')
+    .trim();
+
+  const normalizedZone = /Stormwind Mage Tower/i.test(coordinates)
+    ? 'Stormwind City'
+    : /Valanaar Docks/i.test(zoneName)
+      ? 'Zephras Isle'
+      : baseZone || 'Zephras Isle';
+
+  const segments = coordinates.split(/[·/]/);
+  const commands: string[] = [];
+
+  for (const rawSeg of segments) {
+    const match = rawSeg.match(/(.*?)\(\s*(\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\)/);
+    if (!match) continue;
+    const rawLabel = match[1].replace(/—/g, ' ').replace(/->/g, ' ').trim();
+    const label = rawLabel || 'Waypoint';
+    const x = match[2];
+    const y = match[3];
+    commands.push(`/way ${normalizedZone} ${x} ${y} ${label}`);
+  }
+
+  return commands.length > 0 ? commands.join('\n') : null;
 }
